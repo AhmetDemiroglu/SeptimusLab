@@ -1,650 +1,220 @@
-// Translation data
-const translations = {
-    tr: {
-        "nav-about": "Hakkımızda",
-        "nav-products": "Ürünler",
-        "nav-technology": "Teknoloji",
-        "nav-vision": "Vizyon",
-        "nav-contact": "İletişim",
-        "hero-title-1": "Fikirden mağazaya,",
-        "hero-title-2": "akıllı mobil uygulamalar.",
-        "hero-subtitle":
-            "Yaratıcı fikirlerinizi iOS ve Android'de yaşayan, yapay zeka destekli mobil ürünlere dönüştürüyoruz. Tasarım, mühendislik ve mağaza yayını tek çatı altında.",
-        "hero-cta-google-play": "Google Play",
-        "hero-cta-discover": "Uygulamaları Keşfet",
-        "marquee-soon": "Yakında",
-        "about-label": "Stüdyo",
-        "about-title": "Bağımsız stüdyo, uçtan uca üretim",
-        "about-desc":
-            "SeptimusLab bağımsız bir mobil ürün stüdyosu. Fikirden arayüz tasarımına, yapay zeka mimarisinden mağaza yayınına kadar tüm süreci kendi bünyemizde yürütüyoruz. Hantal süreçler yerine doğrudan ürüne odaklanıyor; kendi kullandığımız ve arkasında durduğumuz uygulamalar geliştiriyoruz.",
-        "stat-apps": "Yayında uygulama",
-        "stat-ai": "Platform",
-        "stat-founded": "Kuruluş",
-        "card-est": "KURULUŞ 2025",
-        "card-quote":
-            "Eylül (September), Ocak ve Şubat takvime eklenmeden önce antik Roma yılının yedinci ayıydı. Takvim değişip dokuzuncu sıraya geçse de kökü değişmedi; Latince “yedinci” anlamına gelen Septimus, stüdyomuzun adı oldu.",
-        "card-row-loc-label": "Ürünler",
-        "card-row-loc": "4 uygulama",
-        "card-row-focus-label": "Odak",
-        "card-row-focus": "AI destekli mobil ürünler",
-        "card-row-platform-label": "Platform",
-        "card-row-platform": "iOS · Android",
-        "store-get": "İNDİR",
-        "store-soon": "YAKINDA",
-        "products-label": "Ürünlerimiz",
-        "products-title": "Yayındaki uygulamalar",
-        "products-desc":
-            "Gıdadan finansa, kozmetikten oyun dünyasına uzanan dört farklı mobil ürün. Tamamı aynı mühendislik ve tasarım anlayışıyla geliştirildi.",
-        "status-android": "Android'de Mevcut",
-        "status-play": "Google Play'de Mevcut",
-        "purescan-tagline":
-            "Kozmetik etiketindeki içerik listesini fotoğraftan okur, formülü analiz eder ve cildinize uygun olup olmadığını gösterir.",
-        "purescan-f1": "İçerik Tarama",
-        "purescan-f2": "Uyumluluk Skoru",
-        "purescan-f3": "Cilt Analizi",
-        "purescan-f4": "Sohbet Asistanı",
-        "fintel-tagline":
-        "Maaş dönemini, günlük limitini ve taksitlerini tek yerde takip eder. Fişi okur, Nova ile sorularını yanıtlar.",
-        "fintel-f1": "Dönem Bütçeleri",
-        "fintel-f2": "Günlük Limitler",
-        "fintel-f3": "Fiş Okuma",
-        "fintel-f4": "Nova",
-        "cta-google-play": "Google Play'de Gör",
-        "purescan-foods-tagline":
-            "Market rafındaki ürünün etiketini tarar; alerjenleri, katkıları ve besin değerlerini gösterir.",
-        "purescan-foods-f1": "Gıda Tarama",
-        "purescan-foods-f2": "Alerjen Uyarıları",
-        "purescan-foods-f3": "Besin Değerleri",
-        "pausemenu-tagline":
-            "Oyuncular için sosyal platform. Oyunları keşfedin, puanlayın, listeler oluşturun, incelemeler yazın. Farklı karakterlere sahip yapay zeka personalarının yer aldığı AI Kulübü'nde sohbete katılın. Web ve mobilde.",
-        "pausemenu-f1": "Oyun Keşfi",
-        "pausemenu-f2": "İnceleme & Puan",
-        "pausemenu-f3": "AI Kulübü",
-        "pausemenu-f4": "Canlı Mesajlaşma",
-        "tech-label": "Altyapı",
-        "tech-title": "Uygulamaların altyapısı",
-        "tech-1": "Tek kod tabanıyla iOS, Android ve web genelinde tutarlı deneyim",
-        "tech-2": "Yüksek performans ve akıcı animasyon gerektiren ürünlerde yerel arayüz",
-        "tech-3": "Kimlik doğrulama, bulut veritabanı ve gerçek zamanlı veri senkronizasyonu",
-        "tech-4-name": "Model Yönlendirme",
-        "tech-4": "Göreve göre uygun dil ve görsel modelini seçen yönlendirme katmanı",
-        "tech-5-name": "Yerel API",
-        "tech-5": "Kamera, barkod tarama ve cihaz içi seslendirme entegrasyonları",
-        "vision-label": "Yolculuk & Vizyon",
-        "vision-title": "Adım adım büyüyen ekosistem",
-        "vision-desc": "Her yeni üründe altyapımızı ve tasarım dilimizi bir adım ileri taşıyoruz.",
-        "timeline-2025-title": "Başlangıç",
-        "timeline-2025-1": "SeptimusLab kuruldu",
-        "timeline-2025-2": "Fintel Google Play'de yayınlandı",
-        "timeline-2025-3": "İlk yapay zeka destekli analiz motoru devreye alındı",
-        "timeline-2026-title": "iOS ve yeni uygulamalar",
-        "timeline-2026-1": "PureScan Cosmetics yayınlandı",
-        "timeline-2026-2": "PureScan Foods App Store ve Google Play'de",
-        "timeline-2026-3": "Pause Menu web ve mobilde yayında",
-        "timeline-future": "Sırada",
-        "timeline-future-title": "Yol Haritası",
-        "timeline-future-1": "Çoklu dil desteği ve küresel ölçekleme",
-        "timeline-future-2": "Mevcut ürünlerde derinleşen yapay zeka yetenekleri",
-        "timeline-future-3": "Yeni dikeylerde mobil ürünler",
-        "contact-label": "İletişim",
-        "contact-title": "Bir fikriniz mi var? Yazın.",
-        "contact-desc": "Soru, iş birliği ya da sadece merhaba. Her mesajı okuyoruz.",
-        "contact-email": "E-posta Gönder",
-        "contact-founder": "Kurucuyla Tanışın",
-        "footer-desc": "Bağımsız mobil uygulama stüdyosu. Fikirden mağazaya, iOS ve Android için akıllı uygulamalar.",
-        "footer-products": "Ürünler",
-        "footer-company": "Şirket",
-        "footer-developer": "Kurucu",
-        "footer-email": "E-posta",
-        "footer-rights": "Tüm hakları saklıdır.",
-    },
-    en: {
-        "nav-about": "About",
-        "nav-products": "Products",
-        "nav-technology": "Technology",
-        "nav-vision": "Vision",
-        "nav-contact": "Contact",
-        "hero-title-1": "From idea to store,",
-        "hero-title-2": "smart mobile apps.",
-        "hero-subtitle":
-            "We turn your creative ideas into AI-powered mobile products on iOS and Android. Design, engineering, and store release, all under one roof.",
-        "hero-cta-google-play": "Google Play",
-        "hero-cta-discover": "Discover Apps",
-        "marquee-soon": "Soon",
-        "about-label": "The studio",
-        "about-title": "Independent studio, end-to-end craft",
-        "about-desc":
-            "SeptimusLab is an independent mobile product studio. From concept and interface design to AI architecture and store release, we build everything in-house. Instead of heavy layers and long meetings, we focus directly on craft and ship products we use and stand behind.",
-        "stat-apps": "Apps live",
-        "stat-ai": "Platforms",
-        "stat-founded": "Founded",
-        "card-est": "EST. 2025",
-        "card-quote":
-            "Before January and February joined the calendar, September was the seventh month of the Roman year. Time moved it to the ninth, yet its root endured, giving our studio its name from Septimus, Latin for “the seventh.”",
-        "card-row-loc-label": "Products",
-        "card-row-loc": "4 apps",
-        "card-row-focus-label": "Focus",
-        "card-row-focus": "AI-powered mobile apps",
-        "card-row-platform-label": "Platform",
-        "card-row-platform": "iOS · Android",
-        "store-get": "GET IT ON",
-        "store-soon": "SOON",
-        "products-label": "Our Products",
-        "products-title": "Apps we have shipped",
-        "products-desc":
-            "Four distinct mobile products spanning food, finance, skincare, and gaming, all crafted under the same engineering and design standards.",
-        "status-android": "Available on Android",
-        "status-play": "Available on Google Play",
-        "purescan-tagline":
-            "Reads a cosmetic ingredient list from a photo, analyzes the formula and shows whether it suits your skin.",
-        "purescan-f1": "Ingredient Scanning",
-        "purescan-f2": "Compatibility Score",
-        "purescan-f3": "Skin Analysis",
-        "purescan-f4": "Chat Assistant",
-        "fintel-tagline":
-        "Tracks your pay period, daily limit and installments in one place. Reads receipts and answers your questions with Nova.",
-        "fintel-f1": "Period Budgets",
-        "fintel-f2": "Daily Limits",
-        "fintel-f3": "Receipt Scan",
-        "fintel-f4": "Nova",
-        "cta-google-play": "View on Google Play",
-        "purescan-foods-tagline":
-            "Scans the label of a product on the shelf and shows allergens, additives and nutrition facts.",
-        "purescan-foods-f1": "Food Scanning",
-        "purescan-foods-f2": "Allergen Alerts",
-        "purescan-foods-f3": "Nutrition Facts",
-        "pausemenu-tagline":
-            "The social platform built for gamers. Discover and rate games, build lists and write reviews. Join the conversation in the AI Club, home to AI personas with distinct personalities. On web and mobile.",
-        "pausemenu-f1": "Game Discovery",
-        "pausemenu-f2": "Reviews & Ratings",
-        "pausemenu-f3": "AI Club",
-        "pausemenu-f4": "Live Messaging",
-        "tech-label": "Under the hood",
-        "tech-title": "The architecture behind our apps",
-        "tech-1": "Unified codebase delivering a consistent experience across iOS, Android, and web",
-        "tech-2": "True native interfaces where high performance and fluid motion matter most",
-        "tech-3": "Authentication, cloud database, and real-time data synchronization",
-        "tech-4-name": "Model Routing",
-        "tech-4": "Routing layer that selects the right language or vision model for each task",
-        "tech-5-name": "Native APIs",
-        "tech-5": "Camera vision, barcode scanning, and on-device speech synthesis",
-        "vision-label": "Journey & Vision",
-        "vision-title": "Step by step, a growing ecosystem",
-        "vision-desc": "With every release, we push our architecture and product craft one step further.",
-        "timeline-2025-title": "The start",
-        "timeline-2025-1": "SeptimusLab founded",
-        "timeline-2025-2": "Fintel launched on Google Play",
-        "timeline-2025-3": "First AI-powered analysis engine deployed in production",
-        "timeline-2026-title": "iOS and new apps",
-        "timeline-2026-1": "PureScan Cosmetics launched",
-        "timeline-2026-2": "PureScan Foods on the App Store and Google Play",
-        "timeline-2026-3": "Pause Menu live on web and mobile",
-        "timeline-future": "Next",
-        "timeline-future-title": "On the Roadmap",
-        "timeline-future-1": "Multi-language expansion and global reach",
-        "timeline-future-2": "Deeper AI capabilities across existing products",
-        "timeline-future-3": "New mobile products in untapped verticals",
-        "contact-label": "Contact",
-        "contact-title": "Got an idea? Write to us.",
-        "contact-desc": "A question, a collaboration or just a hello. We read every message.",
-        "contact-email": "Send Email",
-        "contact-founder": "Meet the Founder",
-        "footer-desc": "Independent mobile app studio. Smart apps for iOS and Android, from idea to store.",
-        "footer-products": "Products",
-        "footer-company": "Company",
-        "footer-developer": "Founder",
-        "footer-email": "Email",
-        "footer-rights": "All rights reserved.",
-    },
-};
+// SeptimusLab landing davranışları (2026-12 yeniden tasarım).
+// Dil ve tema metin/görsel seçimi CSS'tedir (html[data-lang], html[data-theme]);
+// buradaki iş yalnız durum değiştirmek ve kaydırmaya bağlı sınıfları güncellemek.
+(function () {
+    "use strict";
 
-let currentLang = "tr";
+    var root = document.documentElement;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+    /* ---------------- dil ---------------- */
 
-function setLanguage(lang) {
-    currentLang = lang;
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll("[data-tr]").forEach((el) => {
-        const key = el.getAttribute("data-tr");
-        if (translations[lang][key]) {
-            el.textContent = translations[lang][key];
-        }
-    });
-
-    updateScreenshots();
-
-    // Swap localized links (e.g. Pause Menu site -> /tr vs /en-US depending on page language)
-    document.querySelectorAll("[data-href-" + lang + "]").forEach((a) => {
-        const href = a.getAttribute("data-href-" + lang);
-        if (href && a.getAttribute("href") !== href) a.setAttribute("href", href);
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-        btn.setAttribute("aria-pressed", btn.dataset.lang === lang);
-    });
-}
-
-// Uygulama ekranlari dile ve temaya gore degisir (data-img-<dil> ve data-img-<dil>-dark).
-// Yalniz gorunen surum indirilir; koyu surumu olmayan gorsel acik surumde kalir.
-function updateScreenshots() {
-    const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    const key = "data-img-" + currentLang;
-    document.querySelectorAll("[" + key + "]").forEach((img) => {
-        const src = (dark && img.getAttribute(key + "-dark")) || img.getAttribute(key);
-        if (src && img.getAttribute("src") !== src) img.setAttribute("src", src);
-    });
-}
-
-// Scroll-linked parallax for elements tagged with data-parallax="speed".
-// Each element drifts relative to its own section's progress through the viewport.
-function setupScrollParallax() {
-    if (prefersReducedMotion) return;
-
-    const els = Array.from(document.querySelectorAll("[data-parallax]"));
-    if (!els.length) return;
-
-    const items = els.map((el) => ({
-        el,
-        speed: parseFloat(el.dataset.parallax) || 0.1,
-        host: el.closest("section") || document.body,
-    }));
-
-    let ticking = false;
-
-    function update() {
-        const vh = window.innerHeight;
-        items.forEach(({ el, speed, host }) => {
-            const rect = host.getBoundingClientRect();
-            if (rect.bottom < -200 || rect.top > vh + 200) return;
-            const progress = vh - rect.top;
-            el.style.translate = `0 ${(-progress * speed).toFixed(1)}px`;
-        });
-        ticking = false;
+    function setLang(lang) {
+        if (lang === "en") root.setAttribute("data-lang", "en");
+        else root.removeAttribute("data-lang");
+        root.lang = lang;
+        try { localStorage.setItem("septimus-lang", lang); } catch (e) {}
     }
 
-    window.addEventListener(
-        "scroll",
-        () => {
-            if (!ticking) {
-                requestAnimationFrame(update);
-                ticking = true;
-            }
-        },
-        { passive: true },
-    );
-    update();
-}
-
-// Pointer tilt for 3D scenes (hero phone stack, studio card).
-function setupTilt() {
-    if (prefersReducedMotion || !hasFinePointer) return;
-
-    document.querySelectorAll("[data-tilt]").forEach((el) => {
-        const strength = parseFloat(el.dataset.tilt) || 5;
-        const zone = el.parentElement || el;
-
-        zone.addEventListener("mousemove", (e) => {
-            const rect = zone.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            el.style.transform = `rotateY(${(x * strength).toFixed(2)}deg) rotateX(${(-y * strength).toFixed(2)}deg)`;
-        });
-
-        zone.addEventListener("mouseleave", () => {
-            el.style.transform = "";
-        });
+    document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+        btn.addEventListener("click", function () { setLang(btn.getAttribute("data-set")); });
     });
-}
 
-function setupRevealAnimations() {
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                entry.target.classList.toggle("visible", entry.isIntersecting);
-            });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-    );
+    /* ---------------- tema ---------------- */
 
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-}
+    var themeBtn = document.querySelector(".theme-btn");
 
-// Üst şeridin kaydırmaya bağlı davranışı:
-//  - 12px'den sonra `.scrolled` ile yüzen cam kapsül görünümü,
-//  - kapsülü uçtan uca geçen ilerleme çubuğu (transform tabanlı, layout tetiklemez),
-//  - görünürdeki bölümün bağlantısına `.is-spy-active` (scrollspy).
-function setupNavigation() {
-    const nav = document.querySelector(".nav-wrapper");
-    if (!nav) return;
-
-    const bar = nav.querySelector(".scroll-progress");
-
-    let raf = 0;
-    function update() {
-        raf = 0;
-        nav.classList.toggle("scrolled", window.scrollY > 12);
-        if (bar) {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-            bar.style.transform = `scaleX(${progress})`;
-        }
+    function setTheme(dark) {
+        if (dark) root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        if (themeBtn) themeBtn.setAttribute("aria-pressed", String(dark));
+        try { localStorage.setItem("septimus-theme", dark ? "dark" : "light"); } catch (e) {}
     }
-
-    window.addEventListener(
-        "scroll",
-        () => {
-            if (!raf) raf = requestAnimationFrame(update);
-        },
-        { passive: true },
-    );
-    update();
-
-    const links = Array.from(nav.querySelectorAll('.nav-link[href^="#"]')).filter((link) => link.getAttribute("href").length > 1);
-    const sections = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
-    if (!sections.length) return;
-
-    const spy = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                links.forEach((link) => {
-                    link.classList.toggle("is-spy-active", link.getAttribute("href") === `#${entry.target.id}`);
-                });
-            });
-        },
-        { rootMargin: "-25% 0px -65% 0px" },
-    );
-    sections.forEach((section) => spy.observe(section));
-}
-
-function setupMobileMenu() {
-    const menuBtn = document.querySelector(".mobile-menu-btn");
-    const mobileMenu = document.querySelector(".mobile-menu");
-    const closeBtn = document.querySelector(".mobile-menu-close");
-    const menuLinks = mobileMenu.querySelectorAll("a");
-
-    menuBtn.addEventListener("click", () => {
-        mobileMenu.classList.add("active");
-        menuBtn.setAttribute("aria-expanded", "true");
-        document.body.style.overflow = "hidden";
-    });
-
-    function closeMenu() {
-        mobileMenu.classList.remove("active");
-        menuBtn.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-    }
-
-    closeBtn.addEventListener("click", closeMenu);
-    menuLinks.forEach((link) => link.addEventListener("click", closeMenu));
-}
-
-function setupLanguageToggle() {
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
-    });
-}
-
-function setupSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-            e.preventDefault();
-            const href = this.getAttribute("href");
-            if (href === "#") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-                return;
-            }
-            const target = document.querySelector(href);
-            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-    });
-}
-
-// [FEATURE-2 START: Unified Ecosystem Architecture Board]
-function setupFeature2Pipeline() {
-    const board = document.querySelector(".tech-board");
-    if (!board) return;
-
-    const cards = Array.from(board.querySelectorAll(".tech-card[data-tech-node]"));
-    const dockApps = Array.from(board.querySelectorAll(".tech-dock-app[data-dock-app]"));
-
-    cards.forEach((card) => {
-        const id = card.dataset.techNode;
-        card.addEventListener("mouseenter", () => {
-            const trace = board.querySelector(`.bus-trace[data-trace-in="${id}"]`);
-            if (trace) trace.classList.add("is-boosted");
-        });
-        card.addEventListener("mouseleave", () => {
-            const trace = board.querySelector(`.bus-trace[data-trace-in="${id}"]`);
-            if (trace) trace.classList.remove("is-boosted");
-        });
-    });
-
-    dockApps.forEach((app) => {
-        const id = app.dataset.dockApp;
-        app.addEventListener("mouseenter", () => {
-            const trace = board.querySelector(`.bus-trace[data-trace-out="${id}"]`);
-            if (trace) trace.classList.add("is-boosted");
-        });
-        app.addEventListener("mouseleave", () => {
-            const trace = board.querySelector(`.bus-trace[data-trace-out="${id}"]`);
-            if (trace) trace.classList.remove("is-boosted");
-        });
-    });
-}
-// [FEATURE-2 END]
-
-// [FEATURE-3 START: Night-Navy Dark Theme & Web Audio Micro-Haptics]
-function setupFeature3ThemeAndAudio() {
-    const themeBtn = document.getElementById("themeToggleBtn");
-    const soundBtn = document.getElementById("soundToggleBtn");
-    const root = document.documentElement;
-
-    let isDark = false;
-    try {
-        isDark = localStorage.getItem("septimus-theme") === "dark";
-    } catch (_) {}
-
-    let soundEnabled = true;
-    try {
-        const savedSound = localStorage.getItem("septimus-sound");
-        if (savedSound !== null) soundEnabled = savedSound === "1";
-    } catch (_) {}
-
-    let audioCtx = null;
-
-    function playMicroTick(freq = 680, duration = 0.022, gainVal = 0.025) {
-        if (!soundEnabled || prefersReducedMotion) return;
-        try {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            if (!audioCtx) audioCtx = new Ctx();
-            if (audioCtx.state === "suspended") audioCtx.resume();
-
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(freq * 0.45, audioCtx.currentTime + duration);
-
-            gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + duration);
-        } catch (_) {}
-    }
-
-    function applyTheme(dark) {
-        isDark = dark;
-        if (dark) {
-            root.setAttribute("data-theme", "dark");
-        } else {
-            root.removeAttribute("data-theme");
-        }
-        updateScreenshots();
-
-        if (themeBtn) {
-            themeBtn.classList.toggle("active", dark);
-            themeBtn.setAttribute("aria-pressed", String(dark));
-        }
-
-        document.querySelectorAll("[data-logo-light][data-logo-dark]").forEach((img) => {
-            const targetSrc = dark ? img.getAttribute("data-logo-dark") : img.getAttribute("data-logo-light");
-            if (targetSrc && img.getAttribute("src") !== targetSrc) {
-                img.setAttribute("src", targetSrc);
-            }
-        });
-
-        try {
-            localStorage.setItem("septimus-theme", dark ? "dark" : "light");
-        } catch (_) {}
-    }
-
-    function applySoundState(enabled) {
-        soundEnabled = enabled;
-        if (soundBtn) {
-            soundBtn.classList.toggle("active", enabled);
-            soundBtn.setAttribute("aria-pressed", String(enabled));
-        }
-        try {
-            localStorage.setItem("septimus-sound", enabled ? "1" : "0");
-        } catch (_) {}
-    }
-
-    applyTheme(isDark);
-    applySoundState(soundEnabled);
 
     if (themeBtn) {
-        themeBtn.addEventListener("click", () => {
-            applyTheme(!isDark);
-            playMicroTick(isDark ? 520 : 760, 0.035, 0.035);
+        themeBtn.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark"));
+        themeBtn.addEventListener("click", function () {
+            root.classList.remove("hero-anim");
+            setTheme(root.getAttribute("data-theme") !== "dark");
         });
     }
 
-    if (soundBtn) {
-        soundBtn.addEventListener("click", () => {
-            const next = !soundEnabled;
-            applySoundState(next);
-            if (next) playMicroTick(840, 0.03, 0.035);
-        });
+    /* ---------------- beliriş ---------------- */
+
+    if ("IntersectionObserver" in window && !reduce) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+        document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    } else {
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
     }
 
-    document.addEventListener("click", (e) => {
-        const interactive = e.target.closest("a, button, .tech-card, .product-card, .matrix-cell");
-        if (interactive && interactive !== themeBtn && interactive !== soundBtn) {
-            playMicroTick(720, 0.024, 0.028);
-        }
+    /* ---------------- kaydırma: üst şerit, hikaye, süzülme ---------------- */
+
+    var nav = document.querySelector(".nav");
+    var story = document.querySelector(".story");
+    var tour = document.querySelector(".tour");
+    var tourCopies = tour ? tour.querySelectorAll(".tour-copy") : [];
+    var lastPstep = -1;
+    var track = document.querySelector(".record-track");
+    var miles = track ? track.querySelectorAll(".tl-item") : [];
+    var lastRec = -1;
+    var drifts = Array.prototype.map.call(document.querySelectorAll("[data-drift]"), function (el) {
+        return { el: el, speed: parseFloat(el.getAttribute("data-drift")) || 0.06, host: el.closest("section") || el.parentElement };
     });
-}
-// [FEATURE-3 END]
+    if (reduce) drifts = [];
 
-// [FEATURE-4 START: Single-Row Roman Numeral Strip]
-function setupFeature4Matrix() {
-    const strip = document.getElementById("romanStrip");
-    if (!strip) return;
+    var lastStep = -1;
+    var ticking = false;
 
-    const steps = Array.from(strip.querySelectorAll(".roman-step"));
-    const romanLabels = ["I", "II", "III", "IV", "V", "VI", "VII · Septimus", "VIII", "IX"];
-    const modernLabels = ["+I", "+II", "III", "IV", "V", "VI", "VII", "VIII", "IX · Septimus"];
+    function onScroll() {
+        ticking = false;
+        var y = window.scrollY;
+        var vh = window.innerHeight;
 
-    function setEra(era) {
-        strip.dataset.era = era;
-        const labels = era === "modern" ? modernLabels : romanLabels;
-        steps.forEach((el, idx) => {
-            el.textContent = labels[idx];
-            const isSept = (era === "roman" && idx === 6) || (era === "modern" && idx === 8);
-            const isAdded = era === "modern" && (idx === 0 || idx === 1);
-            el.classList.toggle("is-septimus", isSept);
-            el.classList.toggle("is-added", isAdded);
-        });
-    }
+        if (nav) nav.classList.toggle("scrolled", y > 12);
 
-    strip.addEventListener("click", () => {
-        setEra(strip.dataset.era === "roman" ? "modern" : "roman");
-    });
-}
-// [FEATURE-4 END]
+        if (story) {
+            var rect = story.getBoundingClientRect();
+            var total = story.offsetHeight - vh;
+            var step;
+            if (reduce || total <= 0) {
+                step = 7;
+            } else {
+                var p = Math.min(1, Math.max(0, -rect.top / total));
+                step = Math.min(7, Math.max(1, Math.floor(p * 8.6)));
+            }
+            if (step !== lastStep) {
+                lastStep = step;
+                story.setAttribute("data-step", String(step));
+                var months = story.querySelectorAll(".story-month");
+                months.forEach(function (m, i) {
+                    m.classList.toggle("is-on", i === step - 1 || (step >= 7 && i === 6));
+                    m.classList.toggle("is-past", step >= 7 ? i < 6 : i < step - 1);
+                });
+            }
+        }
 
-// [FEATURE-5 START: Vision Scroll-Linked Logo-Blue Timeline Beam]
-function setupVisionTimelineBeam() {
-    const timeline = document.querySelector(".timeline");
-    if (!timeline) return;
+        if (tour) {
+            var trect = tour.getBoundingClientRect();
+            var ttotal = tour.offsetHeight - vh;
+            var pstep;
+            if (ttotal <= 0) {
+                pstep = 0;
+            } else {
+                var tp = Math.min(1, Math.max(0, -trect.top / ttotal));
+                pstep = Math.min(3, Math.floor(tp * 4.35));
+            }
+            if (pstep !== lastPstep) {
+                lastPstep = pstep;
+                tour.setAttribute("data-pstep", String(pstep));
+                tourCopies.forEach(function (c, i) {
+                    c.classList.toggle("is-on", i === pstep);
+                });
+            }
+        }
 
-    const items = Array.from(timeline.querySelectorAll(".timeline-item"));
-    let targetProgress = 0;
-    let currentProgress = 0;
-    let rafId = 0;
+        if (track) {
+            var rr = track.getBoundingClientRect();
+            var line = vh * 0.72;
+            var rec = reduce ? 1 : Math.min(1, Math.max(0, (line - rr.top) / Math.max(1, rr.height)));
+            if (Math.abs(rec - lastRec) > 0.004) {
+                lastRec = rec;
+                track.style.setProperty("--rec", rec.toFixed(3));
+                for (var m = 0; m < miles.length; m++) {
+                    miles[m].classList.toggle("is-on", reduce || miles[m].getBoundingClientRect().top < line);
+                }
+            }
+        }
 
-    function computeTarget() {
-        const rect = timeline.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const startY = vh * 0.68;
-        const raw = (startY - rect.top) / Math.max(1, rect.height - 20);
-        targetProgress = Math.max(0, Math.min(1, raw));
-        if (!rafId) {
-            rafId = requestAnimationFrame(step);
+        for (var i = 0; i < drifts.length; i++) {
+            var d = drifts[i];
+            var r = d.host.getBoundingClientRect();
+            if (r.bottom < -200 || r.top > vh + 200) continue;
+            d.el.style.transform = "translateY(" + ((vh - r.top) * -d.speed).toFixed(1) + "px)";
         }
     }
 
-    function step() {
-        const diff = targetProgress - currentProgress;
-        if (Math.abs(diff) > 0.0008) {
-            currentProgress += diff * 0.14;
-            rafId = requestAnimationFrame(step);
-        } else {
-            currentProgress = targetProgress;
-            rafId = 0;
+    // Hero 3B işareti: bir kez oynar, son karede kalır. Hata, gecikme ya da tema değişince
+    // video kapanır, aynı son karenin görseli görünür.
+    var heroVideo = document.querySelector(".hero-3d-video");
+    function heroStill() { root.classList.remove("hero-anim"); if (heroVideo) heroVideo.pause(); }
+    function startHero() {
+        if (!root.classList.contains("hero-anim")) return;
+        var dark = root.getAttribute("data-theme") === "dark";
+        var w = window.innerWidth <= 600 ? 480 : 720;
+        heroVideo.src = "/media/isaret-" + (dark ? "dark" : "light") + "-" + w + "-v2.mp4";
+        var started = false;
+        var heroCanvas = document.querySelector(".hero-3d-canvas");
+        var hctx = heroCanvas && heroCanvas.getContext("2d");
+        if (hctx) { heroCanvas.width = w; heroCanvas.height = w; }
+        var drawHero = function () { if (hctx && heroVideo.readyState >= 2) hctx.drawImage(heroVideo, 0, 0, w, w); };
+        var onFrame = function () {
+            drawHero();
+            if (heroVideo.ended || heroVideo.paused) return;
+            if (heroVideo.requestVideoFrameCallback) heroVideo.requestVideoFrameCallback(onFrame);
+            else requestAnimationFrame(onFrame);
+        };
+        heroVideo.addEventListener("playing", function () { started = true; onFrame(); });
+        heroVideo.addEventListener("ended", drawHero);
+        heroVideo.addEventListener("error", heroStill);
+        setTimeout(function () { if (!started) heroStill(); }, 4000);
+        var hp = heroVideo.play();
+        if (hp && hp.catch) hp.catch(heroStill);
+    }
+
+    // Video, yazı tipleri ve ilk boyama bittikten sonra iner; LCP ile yarışmaz.
+    if (heroVideo && root.classList.contains("hero-anim")) {
+        if (document.readyState === "complete") startHero();
+        else window.addEventListener("load", startHero, { once: true });
+    }
+
+    // Film: yalnız tıklanınca iner ve oynar, ekrandan çıkınca durur.
+    var film = document.querySelector(".film");
+    if (film) {
+        var filmVideo = film.querySelector(".film-video");
+        var filmBtn = film.querySelector(".film-play");
+        filmBtn.addEventListener("click", function () {
+            var lang = root.getAttribute("data-lang") === "en" ? "en" : "tr";
+            filmVideo.src = "/media/film-" + lang + ".mp4";
+            filmVideo.hidden = false;
+            filmBtn.hidden = true;
+            film.classList.add("is-playing");
+            var p = filmVideo.play();
+            if (p && p.catch) p.catch(function () {});
+        });
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting && !filmVideo.paused) filmVideo.pause();
+                });
+            }, { threshold: 0.2 }).observe(film);
         }
+    }
 
-        timeline.style.setProperty("--tl-progress", currentProgress.toFixed(4));
-
-        const rect = timeline.getBoundingClientRect();
-        const beamTipY = rect.top + 10 + (rect.height - 20) * currentProgress;
-        items.forEach((item) => {
-            const dot = item.querySelector(".timeline-dot");
-            if (!dot) return;
-            const dotRect = dot.getBoundingClientRect();
-            const dotCenter = dotRect.top + dotRect.height * 0.5;
-            item.classList.toggle("is-lit", currentProgress > 0.015 && beamTipY >= dotCenter - 4);
+    // Tur noktaları: tıklanan ürünün durağına kaydırır.
+    if (tour) {
+        tour.querySelectorAll("[data-go]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var k = parseInt(btn.getAttribute("data-go"), 10) || 0;
+                var ttotal = tour.offsetHeight - window.innerHeight;
+                var top = tour.getBoundingClientRect().top + window.scrollY + ((k + 0.45) / 4.35) * ttotal;
+                window.scrollTo({ top: Math.round(top), behavior: reduce ? "auto" : "smooth" });
+            });
         });
     }
 
-    window.addEventListener("scroll", computeTarget, { passive: true });
-    window.addEventListener("resize", computeTarget, { passive: true });
-    computeTarget();
-}
-// [FEATURE-5 END]
-
-document.addEventListener("DOMContentLoaded", () => {
-    // Auto-detect and set initial language
-    const userLang = navigator.language || navigator.userLanguage;
-    const defaultLang = userLang.toLowerCase().startsWith("tr") ? "tr" : "en";
-    setLanguage(defaultLang);
-
-    setupScrollParallax();
-    setupTilt();
-    setupRevealAnimations();
-    setupNavigation();
-    setupMobileMenu();
-    setupLanguageToggle();
-    setupSmoothScroll();
-    // [FEATURE-2 START]
-    setupFeature2Pipeline();
-    // [FEATURE-2 END]
-    // [FEATURE-3 START]
-    setupFeature3ThemeAndAudio();
-    // [FEATURE-3 END]
-    // [FEATURE-4 START]
-    setupFeature4Matrix();
-    // [FEATURE-4 END]
-    // [FEATURE-5 START]
-    setupVisionTimelineBeam();
-    // [FEATURE-5 END]
-});
+    window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    window.addEventListener("resize", function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+})();
