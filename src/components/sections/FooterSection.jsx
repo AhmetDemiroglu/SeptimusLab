@@ -12,7 +12,7 @@ const html = String.raw`<footer class="footer">
                 </p>
             </div>
             <div>
-                <h4><span data-l="tr">Ürünler</span><span data-l="en">Products</span></h4>
+                <p class="footer-h"><span data-l="tr">Ürünler</span><span data-l="en">Products</span></p>
                 <ul>
                     <li><a href="https://purescan-foods.septimuslab.com/marketing/" target="_blank" rel="noopener noreferrer">PureScan Foods</a></li>
                     <li><a href="https://purescan.septimuslab.com/marketing/" target="_blank" rel="noopener noreferrer">PureScan Cosmetics</a></li>
@@ -21,7 +21,7 @@ const html = String.raw`<footer class="footer">
                 </ul>
             </div>
             <div>
-                <h4><span data-l="tr">Bağlantılar</span><span data-l="en">Links</span></h4>
+                <p class="footer-h"><span data-l="tr">Bağlantılar</span><span data-l="en">Links</span></p>
                 <ul>
                     <li><a href="mailto:info@septimuslab.com">info@septimuslab.com</a></li>
                     <li><a href="https://ahmetdemiroglu.dev" target="_blank" rel="noopener noreferrer"><span data-l="tr">Kurucu</span><span data-l="en">Founder</span></a></li>
