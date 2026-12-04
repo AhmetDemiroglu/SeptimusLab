@@ -1,54 +1,85 @@
 import { HtmlBlock } from "../HtmlBlock";
 
-// Stüdyo: çalışma biçimi (sol) ve yıl yıl kayıt (sağ). Yalnız doğrulanmış bilgiler.
-const html = String.raw`<section class="studio" id="studio">
+// Stüdyo: "Fikirden mağazaya". Kaydırdıkça koddan çizilen bir telefon dört aşamada kurulur:
+// taslak, arayüz, yapay zeka, mağaza. Altta yatay kayıt çizgisi.
+// Aşama, bölümün ekrandaki ilerlemesinden hesaplanır (sabitleme yok, yalnız sınıf değişir).
+const stage = (n, tr, en, dTr, dEn) => String.raw`<li class="bs bs${n}">
+    <span class="bs-mark" aria-hidden="true"></span>
+    <div>
+        <h3><span data-l="tr">${tr}</span><span data-l="en">${en}</span></h3>
+        <p><span data-l="tr">${dTr}</span><span data-l="en">${dEn}</span></p>
+    </div>
+</li>`;
+
+const mile = (cls, year, tr, en) => String.raw`<li class="ms ${cls}">
+    <span class="ms-dot" aria-hidden="true"></span>
+    <b>${year}</b>
+    <span><span data-l="tr">${tr}</span><span data-l="en">${en}</span></span>
+</li>`;
+
+const html = String.raw`<section class="studio" id="studio" data-bstep="0">
     <div class="container">
-        <h2 class="sec-title reveal"><span data-l="tr">Nasıl çalışıyoruz</span><span data-l="en">How we work</span></h2>
-        <p class="sec-desc reveal reveal-1">
-            <span data-l="tr">Fikir, arayüz, yapay zeka mimarisi ve mağaza yayını tek ekipte. Kendi kullandığımız ve arkasında durduğumuz uygulamaları yapıyoruz.</span>
-            <span data-l="en">Concept, interface, AI architecture and store release all sit with one team. We build apps we use ourselves and stand behind.</span>
-        </p>
-        <div class="studio-cols">
-            <ul class="fact-list reveal">
-                <li>
-                    <h3><span data-l="tr">Tek kod tabanı</span><span data-l="en">One codebase</span></h3>
-                    <p>
-                        <span data-l="tr">Tek kod tabanıyla iOS, Android ve web genelinde tutarlı deneyim. Performans isteyen ekranlarda yerel arayüz.</span>
-                        <span data-l="en">One codebase delivers a consistent experience across iOS, Android and web. Screens that need performance get native interfaces.</span>
-                    </p>
-                </li>
-                <li>
-                    <h3><span data-l="tr">Cihaz entegrasyonları</span><span data-l="en">Device integrations</span></h3>
-                    <p>
-                        <span data-l="tr">Kamera, barkod tarama ve cihaz içi seslendirme uygulamaların günlük akışının parçası.</span>
-                        <span data-l="en">Camera, barcode scanning and on-device speech are part of the apps' daily flow.</span>
-                    </p>
-                </li>
-                <li>
-                    <h3><span data-l="tr">Ortak altyapı</span><span data-l="en">Shared infrastructure</span></h3>
-                    <p>
-                        <span data-l="tr">Kimlik doğrulama, bulut veritabanı ve gerçek zamanlı veri eşitleme.</span>
-                        <span data-l="en">Authentication, cloud database and real-time data sync.</span>
-                    </p>
-                </li>
-                <li>
-                    <h3><span data-l="tr">Yapay zeka</span><span data-l="en">AI in production</span></h3>
-                    <p>
-                        <span data-l="tr">Etiket analizi, formül yorumu, fiş okuma ve sohbet. Hepsi uygulamaların içinde çalışan yapay zeka özellikleri.</span>
-                        <span data-l="en">Label analysis, formula interpretation, receipt reading and chat, all AI features inside the apps.</span>
-                    </p>
-                </li>
-            </ul>
-            <div>
-                <p class="record-head"><span data-l="tr">Kayıt</span><span data-l="en">Record</span></p>
-                <ol class="record-list reveal reveal-1">
-                    <li><b>2025</b><span><span data-l="tr">SeptimusLab İzmir'de kuruldu</span><span data-l="en">SeptimusLab founded in İzmir</span></span></li>
-                    <li><b>2025</b><span><span data-l="tr">Fintel Google Play'de yayınlandı</span><span data-l="en">Fintel launched on Google Play</span></span></li>
-                    <li><b>2026</b><span><span data-l="tr">PureScan Cosmetics yayınlandı</span><span data-l="en">PureScan Cosmetics launched</span></span></li>
-                    <li><b>2026</b><span><span data-l="tr">PureScan Foods App Store ve Google Play'de</span><span data-l="en">PureScan Foods on the App Store and Google Play</span></span></li>
-                    <li><b>2026</b><span><span data-l="tr">Pause Menu web ve mobilde yayında</span><span data-l="en">Pause Menu live on web and mobile</span></span></li>
-                </ol>
+        <h2 class="sec-title reveal"><span data-l="tr">Fikirden mağazaya, tek ekip.</span><span data-l="en">From idea to store, one team.</span></h2>
+        <div class="build">
+            <ol class="build-stages">
+                ${stage(
+                    1,
+                    "Fikir",
+                    "Idea",
+                    "Her ürün gündelik bir sorudan çıkar. Bu etikette ne var, bu ay ne kadar harcadım, bu oyun bana göre mi?",
+                    "Each product starts from an everyday question. What is on this label, how much did I spend this month, is this game for me?",
+                )}
+                ${stage(
+                    2,
+                    "Arayüz",
+                    "Interface",
+                    "Tek kod tabanıyla iOS, Android ve web. Performans isteyen ekranlarda yerel arayüz.",
+                    "One codebase for iOS, Android and web. Native interfaces where a screen needs the performance.",
+                )}
+                ${stage(
+                    3,
+                    "Yapay zeka",
+                    "AI",
+                    "Etiket analizi, formül yorumu, fiş okuma ve sohbet uygulamanın içinde çalışır. Kamera ve barkod tarama akışın parçası.",
+                    "Label analysis, formula interpretation, receipt reading and chat run inside the app. Camera and barcode scanning are part of the flow.",
+                )}
+                ${stage(
+                    4,
+                    "Mağaza",
+                    "Store",
+                    "Yayın, güncelleme ve mağaza sayfaları da bizde. Dört uygulama mağazalarda.",
+                    "Release, updates and store listings stay with us too. Four apps are live in the stores.",
+                )}
+            </ol>
+            <div class="build-visual" aria-hidden="true">
+                <div class="bphone">
+                    <span class="bphone-island"></span>
+                    <div class="bscreen">
+                        <span class="bl bl-head"></span>
+                        <span class="bl bl-hero"><i class="bl-scan"></i></span>
+                        <span class="bl bl-t1"></span>
+                        <span class="bl bl-t2"></span>
+                        <span class="bl bl-t3"></span>
+                        <span class="bl bl-list"><i></i><i></i><i></i></span>
+                        <span class="bl bl-nav"><i></i><i></i><i class="on"></i><i></i><i></i></span>
+                        <span class="bchat"><span data-l="tr">3 alerjen bulundu</span><span data-l="en">3 allergens found</span></span>
+                        <span class="blive">
+                            <span class="blive-check"></span>
+                            <b><span data-l="tr">Yayında</span><span data-l="en">Live</span></b>
+                        </span>
+                    </div>
+                </div>
             </div>
+        </div>
+
+        <div class="record">
+            <ol class="record-track">
+                ${mile("ms-studio", "2025", "SeptimusLab İzmir'de kuruldu", "SeptimusLab founded in İzmir")}
+                ${mile("ms-fintel", "2025", "Fintel Google Play'de", "Fintel on Google Play")}
+                ${mile("ms-cosmetics", "2026", "PureScan Cosmetics yayında", "PureScan Cosmetics launched")}
+                ${mile("ms-foods", "2026", "PureScan Foods iki mağazada", "PureScan Foods on both stores")}
+                ${mile("ms-pause", "2026", "Pause Menu web ve mobilde", "Pause Menu on web and mobile")}
+            </ol>
         </div>
     </div>
 </section>`;

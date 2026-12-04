@@ -50,9 +50,12 @@ const html = String.raw`<section class="tour" id="products" data-pstep="0">
         <div class="container tour-inner">
             <div class="tour-head">
                 <h2 class="sec-title"><span data-l="tr">Yayındaki uygulamalar</span><span data-l="en">Apps we have shipped</span></h2>
-                <ol class="tour-dots" aria-hidden="true">
-                    <li class="d1"></li><li class="d2"></li><li class="d3"></li><li class="d4"></li>
-                </ol>
+                <div class="tour-dots" role="group" aria-label="Ürünler / Products">
+                    <button type="button" class="d1" data-go="0" aria-label="PureScan Foods"><i></i></button>
+                    <button type="button" class="d2" data-go="1" aria-label="PureScan Cosmetics"><i></i></button>
+                    <button type="button" class="d3" data-go="2" aria-label="Fintel"><i></i></button>
+                    <button type="button" class="d4" data-go="3" aria-label="Pause Menu"><i></i></button>
+                </div>
             </div>
             <div class="tour-stage">
                 <div class="tour-copy-col">
@@ -102,6 +105,7 @@ const html = String.raw`<section class="tour" id="products" data-pstep="0">
                     )}
                 </div>
                 <div class="tour-device-col">
+                    <div class="device-wrap">
                     <div class="device">
                         <span class="device-island" aria-hidden="true"></span>
                         <div class="device-screen">
@@ -150,6 +154,7 @@ const html = String.raw`<section class="tour" id="products" data-pstep="0">
                             <p class="vscore"><b>9.0</b><span>average score</span></p>
                             <p class="vmeta">12 games · 3 reviews</p>
                         </div>
+                    </div>
                     </div>
                 </div>
             </div>

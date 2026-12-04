@@ -61,6 +61,10 @@
     var tour = document.querySelector(".tour");
     var tourCopies = tour ? tour.querySelectorAll(".tour-copy") : [];
     var lastPstep = -1;
+    var studio = document.querySelector(".studio");
+    var build = document.querySelector(".build");
+    var track = document.querySelector(".record-track");
+    var lastBstep = -1;
     var drifts = Array.prototype.map.call(document.querySelectorAll("[data-drift]"), function (el) {
         return { el: el, speed: parseFloat(el.getAttribute("data-drift")) || 0.06, host: el.closest("section") || el.parentElement };
     });
@@ -116,12 +120,42 @@
             }
         }
 
+        if (studio && build) {
+            var br = build.getBoundingClientRect();
+            var bstep = 4;
+            if (!reduce) {
+                var bp = (vh * 0.78 - br.top) / (br.height + vh * 0.12);
+                bstep = bp < 0 ? 0 : Math.min(4, 1 + Math.floor(bp * 4));
+            }
+            if (bstep !== lastBstep) {
+                lastBstep = bstep;
+                studio.setAttribute("data-bstep", String(bstep));
+            }
+            if (track) {
+                var rr = track.getBoundingClientRect();
+                var rec = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.9 - rr.top) / (vh * 0.45)));
+                track.style.setProperty("--rec", rec.toFixed(3));
+            }
+        }
+
         for (var i = 0; i < drifts.length; i++) {
             var d = drifts[i];
             var r = d.host.getBoundingClientRect();
             if (r.bottom < -200 || r.top > vh + 200) continue;
             d.el.style.transform = "translateY(" + ((vh - r.top) * -d.speed).toFixed(1) + "px)";
         }
+    }
+
+    // Tur noktaları: tıklanan ürünün durağına kaydırır.
+    if (tour) {
+        tour.querySelectorAll("[data-go]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var k = parseInt(btn.getAttribute("data-go"), 10) || 0;
+                var ttotal = tour.offsetHeight - window.innerHeight;
+                var top = tour.getBoundingClientRect().top + window.scrollY + ((k + 0.45) / 4.35) * ttotal;
+                window.scrollTo({ top: Math.round(top), behavior: reduce ? "auto" : "smooth" });
+            });
+        });
     }
 
     window.addEventListener("scroll", function () {
