@@ -263,11 +263,11 @@ export default function RootLayout({ children }) {
     return (
         <html lang="tr" suppressHydrationWarning>
             <head>
-                {/* Kayitli koyu tema ilk boyamadan once uygulanir: sayfa acik temada yanip sonmez,
-                    uygulama ekranlari da dogrudan koyu surumle gelir. */}
+                {/* Kayitli koyu tema ve dil ilk boyamadan once uygulanir: sayfa yanip sonmez,
+                    metin ve gorseller dogrudan dogru dil/tema ile gelir. Dil: kayit yoksa cihaz dili. */}
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: `try{if(localStorage.getItem('septimus-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}`,
+                        __html: `try{var d=document.documentElement;if(localStorage.getItem('septimus-theme')==='dark')d.setAttribute('data-theme','dark');var l=localStorage.getItem('septimus-lang');if(l!=='tr'&&l!=='en')l=((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en');if(l==='en')d.setAttribute('data-lang','en');d.lang=l}catch(e){}`,
                     }}
                 />
                 {/* Google Analytics 4: kuyruk hemen kurulur (sayfa gorunumu kaybolmaz), 180 KB'lik

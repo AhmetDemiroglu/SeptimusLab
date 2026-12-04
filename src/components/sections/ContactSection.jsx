@@ -1,36 +1,25 @@
 import { HtmlBlock } from "../HtmlBlock";
 
-const html = String.raw`<section class="contact-section" id="contact">
-        <div class="contact-glow contact-glow-1" aria-hidden="true"></div>
-        <div class="contact-glow contact-glow-2" aria-hidden="true"></div>
+const cells = `<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>`;
 
-        <div class="container">
-            <div class="contact-content">
-                <div class="reveal">
-                    <span class="section-label contact-overline" data-tr="contact-label">İletişim</span>
-                </div>
-                <h2 class="contact-title reveal reveal-delay-1" data-tr="contact-title">Bir fikriniz mi var? Yazın.</h2>
-                <p class="contact-desc reveal reveal-delay-2" data-tr="contact-desc">Soru, iş birliği ya da sadece merhaba. Her mesajı okuyoruz.</p>
-                <div class="contact-buttons reveal reveal-delay-3">
-                    <a href="mailto:info@septimuslab.com" class="btn-primary btn-lg">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                        <span data-tr="contact-email">E-posta Gönder</span>
-                    </a>
-                    <a href="https://ahmetdemiroglu.dev" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-lg">
-                        <span data-tr="contact-founder">Kurucuyla Tanışın</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
-                            <polyline points="15 3 21 3 21 9"/>
-                            <line x1="10" y1="14" x2="21" y2="3"/>
-                        </svg>
-                    </a>
-                </div>
+const html = String.raw`<section class="contact" id="contact">
+    <div class="container">
+        <div class="contact-box reveal">
+            <div class="mark-grid" aria-hidden="true">${cells}</div>
+            <div class="contact-copy">
+                <h2 class="sec-title"><span data-l="tr">Bir fikriniz mi var? Yazın.</span><span data-l="en">Got an idea? Write to us.</span></h2>
+                <p class="contact-desc">
+                    <span data-l="tr">Soru, iş birliği ya da sadece merhaba. Her mesajı okuyoruz.</span>
+                    <span data-l="en">A question, a collaboration or just a hello. We read every message.</span>
+                </p>
+            </div>
+            <div class="contact-actions">
+                <a class="btn btn-primary" href="mailto:info@septimuslab.com"><span data-l="tr">E-posta gönder</span><span data-l="en">Send email</span></a>
+                <a class="btn btn-ghost" href="https://ahmetdemiroglu.dev" target="_blank" rel="noopener noreferrer"><span data-l="tr">Kurucuyla tanışın</span><span data-l="en">Meet the founder</span></a>
             </div>
         </div>
-    </section>`;
+    </div>
+</section>`;
 
 export default function ContactSection() {
     return <HtmlBlock html={html} />;
