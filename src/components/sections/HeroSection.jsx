@@ -34,8 +34,8 @@ const html = String.raw`<section class="hero">
         </div>
         <div class="hero-grid-wrap">
             <div class="hero-3d" aria-hidden="true">
-                <img class="hero-3d-still only-light" src="/media/isaret-light-son-v2.webp" alt="" width="720" height="720" decoding="async">
-                <img class="hero-3d-still only-dark" src="/media/isaret-dark-son-v2.webp" alt="" width="720" height="720" decoding="async">
+                <img class="hero-3d-still only-light" src="/media/isaret-light-son-v2.webp" alt="" width="720" height="720" loading="lazy" fetchpriority="low" decoding="async">
+                <img class="hero-3d-still only-dark" src="/media/isaret-dark-son-v2.webp" alt="" width="720" height="720" loading="lazy" fetchpriority="low" decoding="async">
                 <video class="hero-3d-video" muted playsinline preload="none" disablepictureinpicture></video>
                 <canvas class="hero-3d-canvas" width="720" height="720"></canvas>
             </div>

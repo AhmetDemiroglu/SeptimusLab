@@ -145,7 +145,8 @@
     // video kapanır, aynı son karenin görseli görünür.
     var heroVideo = document.querySelector(".hero-3d-video");
     function heroStill() { root.classList.remove("hero-anim"); if (heroVideo) heroVideo.pause(); }
-    if (heroVideo && root.classList.contains("hero-anim")) {
+    function startHero() {
+        if (!root.classList.contains("hero-anim")) return;
         var dark = root.getAttribute("data-theme") === "dark";
         var w = window.innerWidth <= 600 ? 480 : 720;
         heroVideo.src = "/media/isaret-" + (dark ? "dark" : "light") + "-" + w + "-v2.mp4";
@@ -166,6 +167,12 @@
         setTimeout(function () { if (!started) heroStill(); }, 4000);
         var hp = heroVideo.play();
         if (hp && hp.catch) hp.catch(heroStill);
+    }
+
+    // Video, yazı tipleri ve ilk boyama bittikten sonra iner; LCP ile yarışmaz.
+    if (heroVideo && root.classList.contains("hero-anim")) {
+        if (document.readyState === "complete") startHero();
+        else window.addEventListener("load", startHero, { once: true });
     }
 
     // Film: yalnız tıklanınca iner ve oynar, ekrandan çıkınca durur.
