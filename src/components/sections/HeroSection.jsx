@@ -1,7 +1,8 @@
 import { HtmlBlock } from "../HtmlBlock";
 
 // Kahraman: başlık JS beklemeden boyanır (LCP metin).
-// Sağdaki ızgara markanın işareti: dokuz kare, yedincisi mavi.
+// Sağda markanın işareti 3B: dokuz kare kurulur, yedincisi maviye döner (6 sn, bir kez oynar).
+// Video yalnız hareket ve veri tasarrufu kapalıysa iner; yoksa son kare görseli durur.
 // Ana düğmeler mağaza vitrinleri: Google Play geliştirici sayfası ve App Store geliştirici sayfası.
 const PLAY_DEV = "https://play.google.com/store/apps/developer?id=SeptimusLab";
 const APPLE_DEV = "https://apps.apple.com/us/developer/ahmet-demiroglu/id6778348939";
@@ -32,8 +33,11 @@ const html = String.raw`<section class="hero">
             <a class="hero-more" href="#products"><span data-l="tr">Ürünlerimizi inceleyin</span><span data-l="en">Explore our products</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
         </div>
         <div class="hero-grid-wrap">
-            <div class="mark-grid hero-mark">
-                <i class="hc hc1"></i><i class="hc hc2"></i><i class="hc hc3"></i><i class="hc hc4"></i><i class="hc hc5"></i><i class="hc hc6"></i><i class="hc hc7"></i><i class="hc hc8"></i><i class="hc hc9"></i>
+            <div class="hero-3d" aria-hidden="true">
+                <img class="hero-3d-still only-light" src="/media/isaret-light-son-v1.webp" alt="" width="720" height="720" decoding="async">
+                <img class="hero-3d-still only-dark" src="/media/isaret-dark-son-v1.webp" alt="" width="720" height="720" decoding="async">
+                <video class="hero-3d-video" muted playsinline preload="none" disablepictureinpicture></video>
+                <canvas class="hero-3d-canvas" width="720" height="720"></canvas>
             </div>
         </div>
     </div>

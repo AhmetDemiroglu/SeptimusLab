@@ -34,6 +34,7 @@
     if (themeBtn) {
         themeBtn.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark"));
         themeBtn.addEventListener("click", function () {
+            root.classList.remove("hero-anim");
             setTheme(root.getAttribute("data-theme") !== "dark");
         });
     }
@@ -61,10 +62,9 @@
     var tour = document.querySelector(".tour");
     var tourCopies = tour ? tour.querySelectorAll(".tour-copy") : [];
     var lastPstep = -1;
-    var studio = document.querySelector(".studio");
-    var build = document.querySelector(".build");
     var track = document.querySelector(".record-track");
-    var lastBstep = -1;
+    var miles = track ? track.querySelectorAll(".ms") : [];
+    var lastRec = -1;
     var drifts = Array.prototype.map.call(document.querySelectorAll("[data-drift]"), function (el) {
         return { el: el, speed: parseFloat(el.getAttribute("data-drift")) || 0.06, host: el.closest("section") || el.parentElement };
     });
@@ -120,21 +120,16 @@
             }
         }
 
-        if (studio && build) {
-            var br = build.getBoundingClientRect();
-            var bstep = 4;
-            if (!reduce) {
-                var bp = (vh * 0.78 - br.top) / (br.height + vh * 0.12);
-                bstep = bp < 0 ? 0 : Math.min(4, 1 + Math.floor(bp * 4));
-            }
-            if (bstep !== lastBstep) {
-                lastBstep = bstep;
-                studio.setAttribute("data-bstep", String(bstep));
-            }
-            if (track) {
-                var rr = track.getBoundingClientRect();
-                var rec = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.9 - rr.top) / (vh * 0.45)));
+        if (track) {
+            var rr = track.getBoundingClientRect();
+            var line = vh * 0.72;
+            var rec = reduce ? 1 : Math.min(1, Math.max(0, (line - rr.top) / Math.max(1, rr.height)));
+            if (Math.abs(rec - lastRec) > 0.004) {
+                lastRec = rec;
                 track.style.setProperty("--rec", rec.toFixed(3));
+                for (var m = 0; m < miles.length; m++) {
+                    miles[m].classList.toggle("is-on", reduce || miles[m].getBoundingClientRect().top < line);
+                }
             }
         }
 
@@ -143,6 +138,56 @@
             var r = d.host.getBoundingClientRect();
             if (r.bottom < -200 || r.top > vh + 200) continue;
             d.el.style.transform = "translateY(" + ((vh - r.top) * -d.speed).toFixed(1) + "px)";
+        }
+    }
+
+    // Hero 3B işareti: bir kez oynar, son karede kalır. Hata, gecikme ya da tema değişince
+    // video kapanır, aynı son karenin görseli görünür.
+    var heroVideo = document.querySelector(".hero-3d-video");
+    function heroStill() { root.classList.remove("hero-anim"); if (heroVideo) heroVideo.pause(); }
+    if (heroVideo && root.classList.contains("hero-anim")) {
+        var dark = root.getAttribute("data-theme") === "dark";
+        var w = window.innerWidth <= 600 ? 480 : 720;
+        heroVideo.src = "/media/isaret-" + (dark ? "dark" : "light") + "-" + w + "-v1.mp4";
+        var started = false;
+        var heroCanvas = document.querySelector(".hero-3d-canvas");
+        var hctx = heroCanvas && heroCanvas.getContext("2d");
+        if (hctx) { heroCanvas.width = w; heroCanvas.height = w; }
+        var drawHero = function () { if (hctx && heroVideo.readyState >= 2) hctx.drawImage(heroVideo, 0, 0, w, w); };
+        var onFrame = function () {
+            drawHero();
+            if (heroVideo.ended || heroVideo.paused) return;
+            if (heroVideo.requestVideoFrameCallback) heroVideo.requestVideoFrameCallback(onFrame);
+            else requestAnimationFrame(onFrame);
+        };
+        heroVideo.addEventListener("playing", function () { started = true; onFrame(); });
+        heroVideo.addEventListener("ended", drawHero);
+        heroVideo.addEventListener("error", heroStill);
+        setTimeout(function () { if (!started) heroStill(); }, 4000);
+        var hp = heroVideo.play();
+        if (hp && hp.catch) hp.catch(heroStill);
+    }
+
+    // Film: yalnız tıklanınca iner ve oynar, ekrandan çıkınca durur.
+    var film = document.querySelector(".film");
+    if (film) {
+        var filmVideo = film.querySelector(".film-video");
+        var filmBtn = film.querySelector(".film-play");
+        filmBtn.addEventListener("click", function () {
+            var lang = root.getAttribute("data-lang") === "en" ? "en" : "tr";
+            filmVideo.src = "/media/film-" + lang + ".mp4";
+            filmVideo.hidden = false;
+            filmBtn.hidden = true;
+            film.classList.add("is-playing");
+            var p = filmVideo.play();
+            if (p && p.catch) p.catch(function () {});
+        });
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting && !filmVideo.paused) filmVideo.pause();
+                });
+            }, { threshold: 0.2 }).observe(film);
         }
     }
 

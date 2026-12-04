@@ -1,11 +1,8 @@
 import { HtmlBlock } from "../HtmlBlock";
 
-const cells = `<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>`;
-
 const html = String.raw`<section class="contact" id="contact">
     <div class="container">
         <div class="contact-box reveal">
-            <div class="mark-grid" aria-hidden="true">${cells}</div>
             <div class="contact-copy">
                 <h2 class="sec-title"><span data-l="tr">Bir fikriniz mi var? Yazın.</span><span data-l="en">Got an idea? Write to us.</span></h2>
                 <p class="contact-desc">

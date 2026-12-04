@@ -267,7 +267,7 @@ export default function RootLayout({ children }) {
                     metin ve gorseller dogrudan dogru dil/tema ile gelir. Dil: kayit yoksa cihaz dili. */}
                 <script
                     dangerouslySetInnerHTML={{
-                        __html: `try{var d=document.documentElement;if(localStorage.getItem('septimus-theme')==='dark')d.setAttribute('data-theme','dark');var l=localStorage.getItem('septimus-lang');if(l!=='tr'&&l!=='en')l=((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en');if(l==='en')d.setAttribute('data-lang','en');d.lang=l}catch(e){}`,
+                        __html: `try{var d=document.documentElement;if(localStorage.getItem('septimus-theme')==='dark')d.setAttribute('data-theme','dark');var l=localStorage.getItem('septimus-lang');if(l!=='tr'&&l!=='en')l=((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en');if(l==='en')d.setAttribute('data-lang','en');d.lang=l;var c=navigator.connection;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&(c.saveData||/2g/.test(c.effectiveType||''))))d.classList.add('hero-anim')}catch(e){}`,
                     }}
                 />
                 {/* Google Analytics 4: kuyruk hemen kurulur (sayfa gorunumu kaybolmaz), 180 KB'lik
