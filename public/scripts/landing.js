@@ -63,7 +63,7 @@
     var tourCopies = tour ? tour.querySelectorAll(".tour-copy") : [];
     var lastPstep = -1;
     var track = document.querySelector(".record-track");
-    var miles = track ? track.querySelectorAll(".ms") : [];
+    var miles = track ? track.querySelectorAll(".tl-item") : [];
     var lastRec = -1;
     var drifts = Array.prototype.map.call(document.querySelectorAll("[data-drift]"), function (el) {
         return { el: el, speed: parseFloat(el.getAttribute("data-drift")) || 0.06, host: el.closest("section") || el.parentElement };
@@ -148,7 +148,7 @@
     if (heroVideo && root.classList.contains("hero-anim")) {
         var dark = root.getAttribute("data-theme") === "dark";
         var w = window.innerWidth <= 600 ? 480 : 720;
-        heroVideo.src = "/media/isaret-" + (dark ? "dark" : "light") + "-" + w + "-v1.mp4";
+        heroVideo.src = "/media/isaret-" + (dark ? "dark" : "light") + "-" + w + "-v2.mp4";
         var started = false;
         var heroCanvas = document.querySelector(".hero-3d-canvas");
         var hctx = heroCanvas && heroCanvas.getContext("2d");
