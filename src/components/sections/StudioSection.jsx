@@ -13,8 +13,8 @@ const html = String.raw`<section class="studio" id="studio">
                 <li>
                     <h3><span data-l="tr">Tek kod tabanı</span><span data-l="en">One codebase</span></h3>
                     <p>
-                        <span data-l="tr">iOS, Android ve web aynı kod tabanından çıkar. Performans isteyen ekranlarda yerel arayüz kullanılır.</span>
-                        <span data-l="en">iOS, Android and web ship from the same codebase. Screens that need performance get native interfaces.</span>
+                        <span data-l="tr">Tek kod tabanıyla iOS, Android ve web genelinde tutarlı deneyim. Performans isteyen ekranlarda yerel arayüz.</span>
+                        <span data-l="en">One codebase delivers a consistent experience across iOS, Android and web. Screens that need performance get native interfaces.</span>
                     </p>
                 </li>
                 <li>
@@ -27,15 +27,15 @@ const html = String.raw`<section class="studio" id="studio">
                 <li>
                     <h3><span data-l="tr">Ortak altyapı</span><span data-l="en">Shared infrastructure</span></h3>
                     <p>
-                        <span data-l="tr">Kimlik doğrulama, bulut veritabanı ve gerçek zamanlı eşitleme dört üründe de aynı temel üzerinde.</span>
-                        <span data-l="en">Authentication, cloud database and real-time sync run on the same foundation across all four products.</span>
+                        <span data-l="tr">Kimlik doğrulama, bulut veritabanı ve gerçek zamanlı veri eşitleme.</span>
+                        <span data-l="en">Authentication, cloud database and real-time data sync.</span>
                     </p>
                 </li>
                 <li>
                     <h3><span data-l="tr">Yapay zeka</span><span data-l="en">AI in production</span></h3>
                     <p>
-                        <span data-l="tr">Dört uygulamada da üretimde çalışan yapay zeka var: etiket analizi, formül yorumu, fiş okuma ve sohbet.</span>
-                        <span data-l="en">All four apps run AI in production: label analysis, formula interpretation, receipt reading and chat.</span>
+                        <span data-l="tr">Etiket analizi, formül yorumu, fiş okuma ve sohbet. Hepsi uygulamaların içinde çalışan yapay zeka özellikleri.</span>
+                        <span data-l="en">Label analysis, formula interpretation, receipt reading and chat, all AI features inside the apps.</span>
                     </p>
                 </li>
             </ul>

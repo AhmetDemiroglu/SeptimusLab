@@ -25,12 +25,11 @@ const html = String.raw`<section class="story" id="story" data-step="0">
     <div class="story-pin">
         <div class="container story-inner">
             <div class="story-copy-col">
-                <p class="story-kicker"><span data-l="tr">Adımız nereden geliyor</span><span data-l="en">Where the name comes from</span></p>
                 <div class="story-months">
                     ${monthHtml}
                 </div>
                 <p class="story-text">
-                    <span data-l="tr">Roma takviminde yıl Mart'la başlardı; Eylül yedinci aydı. Ocak ve Şubat eklenince sıra değişti, ad kaldı. Septimus, Latincede yedinci demek. 2025'te İzmir'de kurduğumuz stüdyoya bu adı verdik.</span>
+                    <span data-l="tr">Roma takviminde yıl Mart'la başlardı. Eylül yedinci aydı. Ocak ve Şubat eklenince sıra değişti, ad kaldı. Septimus, Latincede yedinci demek. 2025'te İzmir'de kurduğumuz stüdyoya bu adı verdik.</span>
                     <span data-l="en">The Roman year began in March, which made September the seventh month. January and February changed the order; the name stayed. Septimus is Latin for seventh. We gave that name to the studio we started in İzmir in 2025.</span>
                 </p>
                 <ol class="story-tally" aria-hidden="true">${tallyHtml}</ol>

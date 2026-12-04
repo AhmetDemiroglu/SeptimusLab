@@ -58,6 +58,9 @@
 
     var nav = document.querySelector(".nav");
     var story = document.querySelector(".story");
+    var tour = document.querySelector(".tour");
+    var tourCopies = tour ? tour.querySelectorAll(".tour-copy") : [];
+    var lastPstep = -1;
     var drifts = Array.prototype.map.call(document.querySelectorAll("[data-drift]"), function (el) {
         return { el: el, speed: parseFloat(el.getAttribute("data-drift")) || 0.06, host: el.closest("section") || el.parentElement };
     });
@@ -90,6 +93,25 @@
                 months.forEach(function (m, i) {
                     m.classList.toggle("is-on", i === step - 1 || (step >= 7 && i === 6));
                     m.classList.toggle("is-past", step >= 7 ? i < 6 : i < step - 1);
+                });
+            }
+        }
+
+        if (tour) {
+            var trect = tour.getBoundingClientRect();
+            var ttotal = tour.offsetHeight - vh;
+            var pstep;
+            if (ttotal <= 0) {
+                pstep = 0;
+            } else {
+                var tp = Math.min(1, Math.max(0, -trect.top / ttotal));
+                pstep = Math.min(3, Math.floor(tp * 4.35));
+            }
+            if (pstep !== lastPstep) {
+                lastPstep = pstep;
+                tour.setAttribute("data-pstep", String(pstep));
+                tourCopies.forEach(function (c, i) {
+                    c.classList.toggle("is-on", i === pstep);
                 });
             }
         }

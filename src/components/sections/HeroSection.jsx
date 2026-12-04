@@ -1,14 +1,10 @@
 import { HtmlBlock } from "../HtmlBlock";
 
 // Kahraman: başlık JS beklemeden boyanır (LCP metin).
-// Sağdaki ızgara markanın işareti; yedinci hücre mavi.
-const cells = `<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>`;
+// Sağdaki ızgara markanın işareti: dokuz kare, yedincisi mavi.
 
 const html = String.raw`<section class="hero">
-    <div class="hero-grid-wrap" aria-hidden="true">
-        <div class="mark-grid">${cells}</div>
-    </div>
-    <div class="container">
+    <div class="container hero-layout">
         <div class="hero-copy">
             <h1>
                 <span data-l="tr">Bağımsız bir mobil ürün stüdyosu.</span>
@@ -22,12 +18,11 @@ const html = String.raw`<section class="hero">
                 <a class="btn btn-primary" href="#products"><span data-l="tr">Uygulamaları gör</span><span data-l="en">See the apps</span></a>
                 <a class="btn btn-ghost" href="#contact"><span data-l="tr">Bize yazın</span><span data-l="en">Write to us</span></a>
             </div>
-            <ul class="hero-apps">
-                <li><a href="#foods" style="--dot:var(--foods)"><i aria-hidden="true"></i>PureScan Foods</a></li>
-                <li><a href="#cosmetics" style="--dot:var(--cosmetics)"><i aria-hidden="true"></i>PureScan Cosmetics</a></li>
-                <li><a href="#fintel" style="--dot:var(--fintel)"><i aria-hidden="true"></i>Fintel</a></li>
-                <li><a href="#pause" style="--dot:var(--pause)"><i aria-hidden="true"></i>Pause Menu</a></li>
-            </ul>
+        </div>
+        <div class="hero-grid-wrap">
+            <div class="mark-grid hero-mark">
+                <i class="hc hc1"></i><i class="hc hc2"></i><i class="hc hc3"></i><i class="hc hc4"></i><i class="hc hc5"></i><i class="hc hc6"></i><i class="hc hc7"></i><i class="hc hc8"></i><i class="hc hc9"></i>
+            </div>
         </div>
     </div>
     <a class="hero-scroll" href="#story">
