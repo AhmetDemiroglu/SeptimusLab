@@ -9,11 +9,28 @@
 
     /* ---------------- dil ---------------- */
 
+    // Sekme başlığı da dile uyar (sunucudan Türkçe gelir).
+    var TITLES = {
+        tr: "SeptimusLab | Yapay zeka destekli mobil uygulamalar",
+        en: "SeptimusLab | AI-powered mobile apps",
+    };
+
     function setLang(lang) {
         if (lang === "en") root.setAttribute("data-lang", "en");
         else root.removeAttribute("data-lang");
         root.lang = lang;
+        document.title = TITLES[lang];
         try { localStorage.setItem("septimus-lang", lang); } catch (e) {}
+    }
+
+    // React açılışta başlığı sunucudaki Türkçe haline döndürür; gözlemci dille eşit tutar.
+    function syncTitle() {
+        var want = TITLES[root.getAttribute("data-lang") === "en" ? "en" : "tr"];
+        if (document.title !== want) document.title = want;
+    }
+    syncTitle();
+    if ("MutationObserver" in window) {
+        new MutationObserver(syncTitle).observe(document.head, { subtree: true, childList: true, characterData: true });
     }
 
     document.querySelectorAll(".lang-switch button").forEach(function (btn) {
