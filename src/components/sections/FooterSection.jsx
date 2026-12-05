@@ -27,7 +27,7 @@ const html = String.raw`<footer class="footer">
                     <li><a href="https://ahmetdemiroglu.dev" target="_blank" rel="noopener noreferrer"><span data-l="tr">Kurucu</span><span data-l="en">Founder</span></a></li>
                     <li><a href="https://www.instagram.com/septimus.lab/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
                     <li><a href="https://play.google.com/store/apps/developer?id=SeptimusLab" target="_blank" rel="noopener noreferrer">Google Play</a></li>
-                    <li><a href="https://apps.apple.com/us/developer/ahmet-demiroglu/id6778348939" target="_blank" rel="noopener noreferrer">App Store</a></li>
+                    <li><a href="https://apps.apple.com/developer/ahmet-demiroglu/id6778348939" target="_blank" rel="noopener noreferrer">App Store</a></li>
                     <li><a href="https://www.linkedin.com/in/ahmetdemiroglu/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                 </ul>
             </div>

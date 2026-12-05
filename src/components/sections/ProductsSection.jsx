@@ -61,7 +61,7 @@ const html = String.raw`<section class="tour" id="products" data-pstep="0">
                         "Food label analysis",
                         "Market rafındaki ürünün etiketini veya barkodunu tarar. Alerjenleri, katkı maddelerini ve besin değerlerini anında gösterir.",
                         "Scans the label or barcode of a product on the shelf and shows allergens, additives and nutrition facts right away.",
-                        playBtn("https://play.google.com/store/apps/details?id=com.purescan.foods") + appleBtn("https://apps.apple.com/us/app/purescan-foods/id6778348937"),
+                        playBtn("https://play.google.com/store/apps/details?id=com.purescan.foods") + appleBtn("https://apps.apple.com/app/id6778348937"),
                         siteLink("https://purescan-foods.septimuslab.com/marketing/"),
                     )}
                     ${copyBlock(
