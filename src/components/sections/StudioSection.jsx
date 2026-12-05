@@ -54,13 +54,13 @@ const html = String.raw`<section class="studio" id="studio">
                 <div class="film-phone">
                     <span class="film-island" aria-hidden="true"></span>
                     <div class="film-screen">
-                        <img data-l="tr" src="/media/film-tr-kapak.webp" alt="" width="540" height="960" loading="lazy" decoding="async">
-                        <img data-l="en" src="/media/film-en-kapak.webp" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        <img data-l="tr" src="/media/film-tr-kapak-v2.webp" alt="" width="540" height="960" loading="lazy" decoding="async">
+                        <img data-l="en" src="/media/film-en-kapak-v2.webp" alt="" width="540" height="960" loading="lazy" decoding="async">
                         <video class="film-video" playsinline preload="none" controls hidden></video>
                         <button type="button" class="film-play">
                             <span class="film-play-icon">${playIcon}</span>
                             <span class="film-play-text"><span data-l="tr">Filmi izle</span><span data-l="en">Watch the film</span></span>
-                            <small><span data-l="tr">48 sn</span><span data-l="en">48 s</span></small>
+                            <small><span data-l="tr">62 sn</span><span data-l="en">66 s</span></small>
                         </button>
                     </div>
                 </div>

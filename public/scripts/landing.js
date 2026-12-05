@@ -199,7 +199,7 @@
         var filmBtn = film.querySelector(".film-play");
         filmBtn.addEventListener("click", function () {
             var lang = root.getAttribute("data-lang") === "en" ? "en" : "tr";
-            filmVideo.src = "/media/film-" + lang + ".mp4";
+            filmVideo.src = "/media/film-" + lang + "-v2.mp4";
             filmVideo.hidden = false;
             filmBtn.hidden = true;
             film.classList.add("is-playing");
