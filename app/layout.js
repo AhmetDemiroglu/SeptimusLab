@@ -70,7 +70,7 @@ const jsonLd = {
             description:
                 "AI destekli kozmetik içerik analizörü. Ürün etiketlerini tarayın ve cilt bakım ürünlerinizin içinde ne olduğunu anında öğrenin.",
             applicationCategory: "HealthApplication",
-            operatingSystem: "Android",
+            operatingSystem: "Android, iOS",
             offers: {
                 "@type": "Offer",
                 price: "0",

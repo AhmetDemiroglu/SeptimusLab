@@ -17,12 +17,6 @@ const appleBtn = (href) => String.raw`<a class="store-btn" href="${href}" target
     <span><small><span data-l="tr">İNDİR</span><span data-l="en">GET IT ON</span></small><strong>App Store</strong></span>
 </a>`;
 
-// PureScan Cosmetics App Store'a girince: appleSoon yerine appleBtn("<link>") koy.
-const appleSoon = String.raw`<span class="store-btn is-soon" aria-disabled="true">
-    ${appleGlyph}
-    <span><small><span data-l="tr">YAKINDA</span><span data-l="en">SOON</span></small><strong>App Store</strong></span>
-</span>`;
-
 const siteLink = (href, extraAttrs = "") => String.raw`<a class="tour-sitelink" href="${href}" target="_blank" rel="noopener noreferrer" ${extraAttrs}>
     <span data-l="tr">Tanıtım sayfası</span><span data-l="en">Product page</span>${arrow}
 </a>`;
@@ -78,7 +72,7 @@ const html = String.raw`<section class="tour" id="products" data-pstep="0">
                         "Cosmetic ingredient analysis",
                         "İçerik listesini fotoğraftan okur, formülü analiz eder ve ürünün cildinize uygun olup olmadığını gösterir. Sorular için uygulama içinde sohbet asistanı var.",
                         "Reads the ingredient list from a photo, analyzes the formula and shows whether the product suits your skin. An in-app chat assistant answers your questions.",
-                        playBtn("https://play.google.com/store/apps/details?id=com.septimuslab.purescan") + appleSoon,
+                        playBtn("https://play.google.com/store/apps/details?id=com.septimuslab.purescan") + appleBtn("https://apps.apple.com/app/id6834999524"),
                         siteLink("https://purescan.septimuslab.com/marketing/"),
                     )}
                     ${copyBlock(
