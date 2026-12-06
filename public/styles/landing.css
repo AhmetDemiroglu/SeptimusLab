@@ -751,24 +751,22 @@ html[data-theme="dark"] .store-btn.is-soon { background: transparent; color: var
     height: 100%;
 }
 
+/* Telefon ölçüleri kendi boyundan türer (--dh). Köşe, çerçeve ve ada ekran yüksekliğine
+   göre sabit kalırsa küçük telefonda cihaz hap gibi görünür. Oranlar filmdeki telefonla aynı. */
 .device {
+    --dh: min(74svh, 620px);
+    --bezel: calc(var(--dh) * 0.019);
+    --radius: calc(var(--dh) * 0.082);
     position: relative;
-    height: min(74svh, 620px);
+    height: var(--dh);
     aspect-ratio: 430 / 884;
-    border-radius: clamp(38px, 7svh, 56px);
+    border-radius: var(--radius);
     background: #10131A;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow:
-        inset 0 0 0 clamp(8px, 1.4svh, 12px) #10131A,
-        inset 0 0 0 clamp(9px, 1.55svh, 13.5px) #3A3F4A,
-        0 30px 70px rgba(14, 26, 51, 0.3);
-    padding: clamp(8px, 1.4svh, 12px);
+    padding: var(--bezel);
+    box-shadow: inset 0 0 0 1.5px #3A3F4A, 0 30px 70px rgba(14, 26, 51, 0.3);
 }
 
-html[data-theme="dark"] .device { box-shadow:
-        inset 0 0 0 clamp(8px, 1.4svh, 12px) #10131A,
-        inset 0 0 0 clamp(9px, 1.55svh, 13.5px) #3A3F4A,
-        0 30px 70px rgba(0, 0, 0, 0.6); }
+html[data-theme="dark"] .device { box-shadow: inset 0 0 0 1.5px #3A3F4A, 0 30px 70px rgba(0, 0, 0, 0.6); }
 
 /* yan tuşlar */
 .device::before,
@@ -785,11 +783,11 @@ html[data-theme="dark"] .device { box-shadow:
 
 .device-island {
     position: absolute;
-    top: calc(clamp(8px, 1.4svh, 12px) + 1.1svh);
+    top: calc(var(--bezel) + var(--dh) * 0.016);
     left: 50%;
     translate: -50% 0;
-    width: 24%;
-    height: clamp(14px, 2.4svh, 20px);
+    width: 29%;
+    height: calc(var(--dh) * 0.034);
     border-radius: 999px;
     background: #10131A;
     z-index: 3;
@@ -799,7 +797,7 @@ html[data-theme="dark"] .device { box-shadow:
     position: relative;
     width: 100%;
     height: 100%;
-    border-radius: clamp(30px, 5.6svh, 44px);
+    border-radius: calc(var(--radius) - var(--bezel));
     overflow: clip;
     background: #10131A;
 }
@@ -945,7 +943,7 @@ html[data-theme="dark"] .device { box-shadow:
     .tour-device-col { order: 1; }
     .tour-copy-col { order: 2; min-height: 256px; }
 
-    .device { height: min(38svh, 380px); }
+    .device { --dh: min(40svh, 380px); }
 
     .tour-copy h3 { font-size: 1.3rem; }
     .tour-desc { margin-top: 6px; font-size: 0.9rem; }
